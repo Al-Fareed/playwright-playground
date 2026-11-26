@@ -11,8 +11,6 @@ type SignUpField =
 type SignUpFormData = Record<SignUpField, string>;
 
 export class SignUp {
-  private static signUp: SignUp | null = null;
-
   private page: Page;
 
   private formData: Partial<SignUpFormData> = {};
@@ -24,14 +22,7 @@ export class SignUp {
   }
 
   static getSignUpPageObject(page: Page): SignUp {
-    if (SignUp.signUp === null) {
-      SignUp.signUp = new SignUp(page);
-    } else {
-      SignUp.signUp.page = page;
-      SignUp.signUp.reset();
-    }
-
-    return SignUp.signUp;
+    return new SignUp(page);
   }
 
   withFirstName(firstName: string): this {
@@ -111,10 +102,5 @@ export class SignUp {
     }
 
     return value;
-  }
-
-  private reset(): void {
-    this.formData = {};
-    this.shouldAcceptPrivacyPolicy = false;
   }
 }
