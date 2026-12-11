@@ -2,9 +2,9 @@ name: Node.js CI
 
 on:
   push:
-    branches: ["main"]
+    branches: ["playr8"]
   pull_request:
-    branches: ["main"]
+    branches: ["playr8"]
   workflow_dispatch:
 
 jobs:
@@ -23,6 +23,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+
+      - name: Debug environment variables
+        run: |
+          node -e 'console.log("BASE_URL:", !!process.env.BASE_URL)'
+          node -e 'console.log("USERNAME:", !!process.env.USERNAME)'
+          node -e 'console.log("PASSWORD:", !!process.env.PASSWORD)'
+          node -e 'console.log("SOME_VAR:", !!process.env.SOME_VAR)'
 
       - name: Run tests
         run: npm ci && npx playwright install --with-deps && npx playwright test
