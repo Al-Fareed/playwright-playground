@@ -2,13 +2,20 @@ name: Node.js CI
 
 on:
   push:
-    branches: ["playr8"]
+    branches: ["main"]
   pull_request:
-    branches: ["playr8"]
+    branches: ["main"]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      USERNAME: ${{ secrets.USERNAME }}
+      PASSWORD: ${{ secrets.PASSWORD }}
+      SOME_VAR: ${{ secrets.SOME_VAR }}
 
     steps:
       - uses: actions/checkout@v4
